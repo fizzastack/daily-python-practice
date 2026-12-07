@@ -1,0 +1,38 @@
+def search_range(nums, target):
+
+    def find_position(find_first):
+        left = 0
+        right = len(nums) - 1
+        answer = -1
+
+        while left <= right:
+            mid = (left + right) // 2
+
+            if nums[mid] == target:
+                answer = mid
+
+                if find_first:
+                    right = mid - 1
+                else:
+                    left = mid + 1
+
+            elif nums[mid] < target:
+                left = mid + 1
+
+            else:
+                right = mid - 1
+
+        return answer
+
+    first = find_position(True)
+    last = find_position(False)
+
+    return [first, last]
+
+
+# Test cases
+print(search_range([5, 7, 7, 8, 8, 10], 8))
+print(search_range([5, 7, 7, 8, 8, 10], 7))
+print(search_range([1, 2, 3, 4], 5))
+print(search_range([], 0))
+print(search_range([2, 2, 2, 2], 2))
